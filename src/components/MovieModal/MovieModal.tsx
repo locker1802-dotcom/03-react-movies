@@ -1,4 +1,4 @@
-import { useEffect, useId } from "react";
+import { useEffect, useId, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import type { Movie } from "@/types/movie";
@@ -35,7 +35,7 @@ export function MovieModal({ movie, onClose }: MovieModalProps) {
   return createPortal(
     <div
       className={styles.backdrop}
-      onClick={(event) => {
+      onClick={(event: MouseEvent<HTMLDivElement>) => {
         if (event.target === event.currentTarget) {
           onClose();
         }
